@@ -154,7 +154,81 @@ def test_running_the_ai_evaluation_does_not_touch_the_official_kit():
     assert digest() == before
 
 
+# The committed scans were rendered with this font file, Pillow and FreeType. Another font file, Pillow
+# or FreeType gives a valid but different PDF, so the byte comparison only runs where they all match.
+BUILD_FONT_SHA256 = "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+BUILD_PILLOW = "12.2.0"
+BUILD_FREETYPE = "2.14.3"
+
+
+def scan_rendering_environment(font_path, pillow, freetype):
+    """(True, "") if the committed scans can be rebuilt byte for byte here, else (False, why)."""
+    font = Path(font_path)
+    if not font.is_file():
+        return False, f"font {font_path} not found"
+    if hashlib.sha256(font.read_bytes()).hexdigest() != BUILD_FONT_SHA256:
+        return False, f"font {font_path} differs from the one used to build the scans"
+    if pillow != BUILD_PILLOW:
+        return False, f"Pillow {pillow} (scans built with {BUILD_PILLOW})"
+    if freetype != BUILD_FREETYPE:
+        return False, f"FreeType {freetype} (scans built with {BUILD_FREETYPE})"
+    return True, ""
+
+
+def _current_rendering_environment():
+    import PIL
+    from PIL import features
+    from vericlaim.ai_eval.dataset import FONT
+    return scan_rendering_environment(FONT, PIL.__version__, features.version("freetype2"))
+
+
+@pytest.fixture
+def stand_in_build_font(tmp_path, monkeypatch):
+    """A temporary font file registered as the build font, so the version checks run on any machine."""
+    import sys
+    font = tmp_path / "build-font.ttf"
+    font.write_bytes(b"stand-in for the build font")
+    monkeypatch.setattr(sys.modules[__name__], "BUILD_FONT_SHA256", hashlib.sha256(font.read_bytes()).hexdigest())
+    return font
+
+
+def test_rendering_check_rejects_a_missing_font(tmp_path):
+    missing = tmp_path / "missing.ttf"
+    assert scan_rendering_environment(missing, BUILD_PILLOW, BUILD_FREETYPE) == (False, f"font {missing} not found")
+
+
+def test_rendering_check_rejects_a_different_font_file(tmp_path):
+    other = tmp_path / "other.ttf"
+    other.write_bytes(b"not the build font")
+    assert scan_rendering_environment(other, BUILD_PILLOW, BUILD_FREETYPE) == \
+        (False, f"font {other} differs from the one used to build the scans")
+
+
+def test_rendering_check_rejects_another_pillow_version(stand_in_build_font):
+    assert scan_rendering_environment(stand_in_build_font, "11.0.0", BUILD_FREETYPE) == \
+        (False, f"Pillow 11.0.0 (scans built with {BUILD_PILLOW})")
+
+
+def test_rendering_check_rejects_another_freetype_version(stand_in_build_font):
+    assert scan_rendering_environment(stand_in_build_font, BUILD_PILLOW, "2.13.0") == \
+        (False, f"FreeType 2.13.0 (scans built with {BUILD_FREETYPE})")
+
+
+def test_rendering_check_accepts_the_build_versions_with_a_matching_font(stand_in_build_font):
+    assert scan_rendering_environment(stand_in_build_font, BUILD_PILLOW, BUILD_FREETYPE) == (True, "")
+
+
+def test_rendering_check_accepts_the_real_build_font():
+    from vericlaim.ai_eval.dataset import FONT
+    if not Path(FONT).is_file() or hashlib.sha256(Path(FONT).read_bytes()).hexdigest() != BUILD_FONT_SHA256:
+        pytest.skip(f"the build font {FONT} is not available on this machine")
+    assert scan_rendering_environment(FONT, BUILD_PILLOW, BUILD_FREETYPE) == (True, "")
+
+
 def test_scans_on_disk_are_a_byte_identical_rebuild(tmp_path):
+    ok, why = _current_rendering_environment()
+    if not ok:
+        pytest.skip(f"byte-identical rebuild not guaranteed here: {why}")
     from vericlaim.ai_eval.dataset import SCAN_DOCS, _render_scan
     for d in SCAN_DOCS[:3]:
         _render_scan(d, tmp_path / f"{d.doc_id}.pdf")
