@@ -1,0 +1,7 @@
+GARAGE ALPHA | Devis n° GA-9001 | Date du devis : 23/11/2026
+Désignation | Qté | PU HT | Total HT
+Porte avant droite | 1 | 950,00 € | 950,00 €
+Peinture | 1 | 280,00 € | 280,00 €
+TOTAL HT | | | 1 230,00 €
+TVA 20 % | | | 246,00 €
+TOTAL TTC | | | 1 476,00 €

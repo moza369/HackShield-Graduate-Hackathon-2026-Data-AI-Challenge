@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FB"
+textColor = "#1F2937"
+font = "sans serif"
+
+[server]
+headless = true
+maxUploadSize = 25            # MB; matches vericlaim.view.MAX_UPLOAD_BYTES
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

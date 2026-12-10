@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration synthetique d'un dommage lateral</title>
+  <desc id="desc">Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.</desc>
+  <rect width="1200" height="700" fill="#eef2f5"/>
+  <rect y="520" width="1200" height="180" fill="#cbd5dc"/>
+  <path d="M170 460 L260 300 Q290 250 370 245 L790 245 Q875 250 935 325 L1030 460 Z" fill="#f7f8f9" stroke="#243746" stroke-width="12"/>
+  <path d="M365 260 L445 260 L445 395 L290 395 L300 325 Q315 270 365 260Z" fill="#a9c5d6" stroke="#243746" stroke-width="8"/>
+  <path d="M465 260 L620 260 L620 395 L465 395 Z" fill="#a9c5d6" stroke="#243746" stroke-width="8"/>
+  <path d="M640 260 L785 260 Q845 265 885 325 L915 395 L640 395 Z" fill="#a9c5d6" stroke="#243746" stroke-width="8"/>
+  <circle cx="340" cy="470" r="72" fill="#243746"/><circle cx="340" cy="470" r="34" fill="#d9e1e6"/>
+  <circle cx="865" cy="470" r="72" fill="#243746"/><circle cx="865" cy="470" r="34" fill="#d9e1e6"/>
+  <path d="M465 280 L620 280 L620 395 L465 395 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="10" stroke-dasharray="18 12"/>
+  <path d="M500 320 l28 34 36 -55 30 42" fill="none" stroke="#fff" stroke-width="12"/>
+  <text x="55" y="80" font-family="sans-serif" font-size="34" font-weight="700" fill="#243746">DONNEE SYNTHETIQUE - DOMMAGE LATERAL</text>
+  <text x="55" y="125" font-family="sans-serif" font-size="24" fill="#425563">Zone a analyser : portiere avant gauche</text>
+</svg>

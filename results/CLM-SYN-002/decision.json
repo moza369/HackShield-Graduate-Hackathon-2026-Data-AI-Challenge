@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "unknown",
+  "fraud_risk_basis": "score 0.00: no strong indicator, but checks could not run (declared_vs_estimate_amount: declared amount or estimate total missing; document_date_vs_incident: no dated document concerns the declared damage)",
+  "fraud_signals": [
+    "Aucun indicateur suspect parmi les controles executes. Controles non executes : declared_vs_estimate_amount: declared amount or estimate total missing; document_date_vs_incident: no dated document concerns the declared damage."
+  ],
+  "eligible_amount_eur": null,
+  "currency": "EUR",
+  "citations": [
+    "ev-form-attachments",
+    "C-03",
+    "ev-attachment-damage-front-bumper",
+    "ev-image-damage-front-bumper"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": true,
+  "explanation": "Aucun devis de reparation exploitable dans le dossier : le montant ne peut pas etre etabli. Les photos jointes n'ont pas ete analysees automatiquement et ne remplacent pas un devis. Une piece manquante ne prouve pas une fraude (C-03).",
+  "error_state": "needs_human_review",
+  "review_reasons": [
+    "no_repair_estimate"
+  ],
+  "conclusions": [
+    {
+      "kind": "incomplete_evidence",
+      "citations": [
+        "ev-form-attachments",
+        "C-03"
+      ],
+      "expected": {}
+    }
+  ],
+  "rule_path": [
+    "R0 entree : dossier valide, audite et aveugle",
+    "R1 pieces ou champs inexploitables : non",
+    "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+    "R3 periode : 2026-11-20 dans [2026-01-01, 2026-12-31]",
+    "R4 devis de reparation : absent du dossier"
+  ],
+  "visual_check": "not_analysed",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "error_state": null
+  },
+  "rejected": null
+}

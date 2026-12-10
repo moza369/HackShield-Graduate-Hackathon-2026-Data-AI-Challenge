@@ -1,0 +1,70 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.8,
+  "fraud_risk": "high",
+  "fraud_risk_basis": "score 0.80: 2 corroborating strong indicators (amount_mismatch, document_predates_incident)",
+  "fraud_signals": [
+    "Indicateur suspect 'amount_mismatch' (+0.40) : Montant declare 9800 EUR contre 1850 EUR au devis (+430%). Ce n'est pas une preuve de fraude.",
+    "Indicateur suspect 'document_predates_incident' (+0.40) : Le document repair-estimate.txt est date du 2026-11-18, avant le sinistre declare du 2026-11-25. Ce n'est pas une preuve de fraude."
+  ],
+  "eligible_amount_eur": null,
+  "currency": "EUR",
+  "citations": [
+    "ev-form-declared-amount",
+    "ev-pdf-repair-estimate-amount",
+    "ev-form-incident-date",
+    "ev-pdf-repair-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": true,
+  "explanation": "Contradictions materielles entre les pieces : Montant declare 9800 EUR contre 1850 EUR au devis (+430%). Le document repair-estimate.txt est date du 2026-11-18, avant le sinistre declare du 2026-11-25. La condition de coherence de la clause C-01 n'est pas etablie. Transmission en revue fraude (C-04) ; un signal de risque n'est pas une preuve de fraude.",
+  "error_state": "needs_human_review",
+  "review_reasons": [
+    "amount_mismatch",
+    "document_predates_incident"
+  ],
+  "conclusions": [
+    {
+      "kind": "amount_contradiction",
+      "citations": [
+        "ev-form-declared-amount",
+        "ev-pdf-repair-estimate-amount"
+      ],
+      "expected": {}
+    },
+    {
+      "kind": "date_contradiction",
+      "citations": [
+        "ev-form-incident-date",
+        "ev-pdf-repair-estimate-date"
+      ],
+      "expected": {}
+    },
+    {
+      "kind": "fraud_review_required",
+      "citations": [
+        "C-04"
+      ],
+      "expected": {}
+    }
+  ],
+  "rule_path": [
+    "R0 entree : dossier valide, audite et aveugle",
+    "R1 pieces ou champs inexploitables : non",
+    "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+    "R3 periode : 2026-11-25 dans [2026-06-01, 2026-12-31]",
+    "R4 devis de reparation : present",
+    "R5 contradictions materielles : oui (amount_mismatch, document_predates_incident), score 0.80"
+  ],
+  "visual_check": "not_analysed",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "error_state": null
+  },
+  "rejected": null
+}

@@ -1,0 +1,392 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Description declaree : Choc lateral gauche lors d'une manoeuvre de stationnement.",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Choc lateral gauche lors d'une manoeuvre de stationnement."
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-location",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/location",
+      "claim": "Le lieu declare est : Parking public - zone A.",
+      "confidence": 1.0,
+      "attributes": {
+        "location": "Parking public - zone A"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/estimated_amount_eur",
+      "claim": "Le montant estime declare par l'assure est de 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "amount_role": "declared"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "claim.json#/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18T09:30:00+00:00",
+        "declared_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "claim.json#/policy/policy_id",
+      "claim": "La police declaree est POL-SYN-001.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-coverage",
+      "source_type": "form",
+      "source_ref": "claim.json#/policy/coverage",
+      "claim": "Garantie declaree sur le formulaire (non verifiee) : dommages collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_coverage": "dommages collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-deductible",
+      "source_type": "form",
+      "source_ref": "claim.json#/policy/deductible_eur",
+      "claim": "Franchise declaree sur le formulaire (non verifiee) : 300 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_deductible_eur": 300.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claim.json#/attachments",
+      "claim": "4 piece(s) jointe(s) declaree(s) (document, image).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_count": 4,
+        "declared_kinds": [
+          "document",
+          "image"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type-missing",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/type",
+      "claim": "Le formulaire ne renseigne pas le type de sinistre.",
+      "confidence": 1.0,
+      "attributes": {
+        "form_status": "missing",
+        "field": "incident.type",
+        "error_state": "invalid_input"
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-damage-left-side",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "La piece jointe damage-left-side.svg est presente et lisible (SVG, well-formed).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_status": "ok",
+        "kind": "image",
+        "detail": "SVG, well-formed",
+        "sha256": "929b7e6954c199efb48750dcf1e7647bdae9b2548c187259484a5d45bfef484b",
+        "size_bytes": 1596
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg",
+      "claim": "La piece jointe damage-front-bumper.svg est presente et lisible (SVG, well-formed).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_status": "ok",
+        "kind": "image",
+        "detail": "SVG, well-formed",
+        "sha256": "46500cb0fb12a3df9950b6c5018d4d2355692c7629b08d5dd7a2bf75b4ce3ed6",
+        "size_bytes": 1112
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-damage-rear-view",
+      "source_type": "image",
+      "source_ref": "damage-rear-view.svg",
+      "claim": "La piece jointe damage-rear-view.svg est presente et lisible (SVG, well-formed).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_status": "ok",
+        "kind": "image",
+        "detail": "SVG, well-formed",
+        "sha256": "14271d74bfdf7d23e06517d945bdf0752fc0b7167837067e8090cbe4ad017952",
+        "size_bytes": 1156
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-repair-estimate",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt",
+      "claim": "La piece jointe repair-estimate.txt est presente et lisible (text, 194 characters).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_status": "ok",
+        "kind": "document",
+        "detail": "text, 194 characters",
+        "sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+        "size_bytes": 194
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L5",
+      "claim": "Le document repair-estimate.txt indique un montant total de 1850 EUR (\"Montant total TTC: 1850 EUR\").",
+      "confidence": 0.95,
+      "attributes": {
+        "document": "repair-estimate.txt",
+        "amount_eur": 1850.0,
+        "amount_role": "estimate",
+        "label_class": "ttc",
+        "source_line": "Montant total TTC: 1850 EUR",
+        "line_no": 5,
+        "page": null
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L6",
+      "claim": "Le document repair-estimate.txt est date du 2026-11-18 (\"Date du devis: 2026-11-18\").",
+      "confidence": 0.95,
+      "attributes": {
+        "document": "repair-estimate.txt",
+        "document_date": "2026-11-18",
+        "date_format": "iso",
+        "source_line": "Date du devis: 2026-11-18",
+        "line_no": 6,
+        "page": null
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L4",
+      "claim": "Le document repair-estimate.txt mentionne la zone : aile avant gauche et portiere avant gauche.",
+      "confidence": 0.9,
+      "attributes": {
+        "document": "repair-estimate.txt",
+        "zone": "aile avant gauche et portiere avant gauche",
+        "zone_tags": [
+          "door",
+          "front",
+          "left",
+          "wing"
+        ],
+        "source_line": "Zone: aile avant gauche et portiere avant gauche",
+        "line_no": 4,
+        "page": null
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-reference",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L2",
+      "claim": "Reference du document repair-estimate.txt : DEV-001.",
+      "confidence": 0.9,
+      "attributes": {
+        "document": "repair-estimate.txt",
+        "reference": "DEV-001",
+        "source_line": "Reference: DEV-001",
+        "line_no": 2,
+        "page": null
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-left-side",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "La photo damage-left-side.svg (SVG, 1200x700) est exploitable mais son contenu n'a pas ete analyse : elle ne confirme ni n'infirme le dommage declare.",
+      "confidence": 1.0,
+      "attributes": {
+        "document": "damage-left-side.svg",
+        "image_format": "SVG",
+        "width": 1200.0,
+        "height": 700.0,
+        "quality_status": "not_measured_vector",
+        "visual_status": "not_analysed",
+        "damage_assessment": "not_performed",
+        "visual_analysis": "none: no validated damage model in this version"
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg",
+      "claim": "La photo damage-front-bumper.svg (SVG, 1200x700) est exploitable mais son contenu n'a pas ete analyse : elle ne confirme ni n'infirme le dommage declare.",
+      "confidence": 1.0,
+      "attributes": {
+        "document": "damage-front-bumper.svg",
+        "image_format": "SVG",
+        "width": 1200.0,
+        "height": 700.0,
+        "quality_status": "not_measured_vector",
+        "visual_status": "not_analysed",
+        "damage_assessment": "not_performed",
+        "visual_analysis": "none: no validated damage model in this version"
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-rear-view",
+      "source_type": "image",
+      "source_ref": "damage-rear-view.svg",
+      "claim": "La photo damage-rear-view.svg (SVG, 1200x700) est exploitable mais son contenu n'a pas ete analyse : elle ne confirme ni n'infirme le dommage declare.",
+      "confidence": 1.0,
+      "attributes": {
+        "document": "damage-rear-view.svg",
+        "image_format": "SVG",
+        "width": 1200.0,
+        "height": 700.0,
+        "quality_status": "not_measured_vector",
+        "visual_status": "not_analysed",
+        "damage_assessment": "not_performed",
+        "visual_analysis": "none: no validated damage model in this version"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-not-found",
+      "source_type": "contract",
+      "source_ref": "claim.json#/policy/policy_id",
+      "claim": "La police POL-SYN-001 est introuvable dans le referentiel policies.json.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_status": "not_found",
+        "policy_id": "POL-SYN-001",
+        "error_state": "invalid_input"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L5",
+      "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "heading_line": 3,
+        "line_start": 5,
+        "line_end": 5
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L9",
+      "claim": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "heading_line": 7,
+        "line_start": 9,
+        "line_end": 9
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L13",
+      "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "heading_line": 11,
+        "line_start": 13,
+        "line_end": 13
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L17",
+      "claim": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "title": "Fraud review",
+        "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "heading_line": 15,
+        "line_start": 17,
+        "line_end": 17
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L21",
+      "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "heading_line": 19,
+        "line_start": 21,
+        "line_end": 21
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [
+      "Aucun indicateur suspect parmi les controles executes."
+    ],
+    "details": [],
+    "assessed": true,
+    "checks_run": [
+      "declared_vs_estimate_amount",
+      "document_date_vs_incident"
+    ],
+    "checks_skipped": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": [],
+    "assessed": true
+  }
+}

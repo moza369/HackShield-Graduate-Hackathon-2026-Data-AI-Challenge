@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [
+    "Aucun indicateur suspect parmi les controles executes."
+  ],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-pdf-repair-estimate-amount",
+    "ev-pdf-repair-estimate-zone",
+    "ev-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "error_state": null,
+  "explanation": "Sinistre 'collision' du 2026-11-17 couvert (C-01). Montant eligible : devis de 1850 EUR moins la franchise de 300 EUR (C-05) = 1550 EUR. Le dommage est etabli par le devis ('aile avant gauche et portiere avant gauche') ; les photos jointes n'ont pas ete analysees et ne servent pas de preuve."
+}

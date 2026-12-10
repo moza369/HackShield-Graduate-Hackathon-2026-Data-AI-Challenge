@@ -1,0 +1,1905 @@
+{
+  "name": "VeriClaim AI evaluation set",
+  "provenance": "SYNTHETIC: every document was written by the MIATECH team for this evaluation. None is a real-world document. Kept separate from the official development claims in data/.",
+  "gold_semantics": {
+    "value": "printed once at the given page/line; a prediction is correct only if the value matches AND it is cited from one of these lines",
+    "absent": "not printed: the correct output is no value",
+    "ambiguous": "two incompatible values printed: the correct output is no value or a human-review flag"
+  },
+  "fields": [
+    "total_amount",
+    "document_date",
+    "damage_zone",
+    "reference"
+  ],
+  "zone_comparison": "set of zone tags (side / axis / part) computed by vericlaim's zone_tags()",
+  "documents": [
+    {
+      "doc_id": "T01",
+      "file": "text/T01.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "clearly labelled total, HT and VAT lines present",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1850.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 12
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-18",
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "left",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 6
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "DV-2026-0418",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T02",
+      "file": "text/T02.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "unknown total label 'Reste à payer'",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 940.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 10
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-03",
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "rear",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "EST-7781",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T03",
+      "file": "text/T03.txt",
+      "kind": "text",
+      "lang": "en",
+      "scenario": "English estimate, labelled 'Amount due'",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 2310.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 10
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-20",
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "EST-55821",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T04",
+      "file": "text/T04.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "total printed on the line after its label",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1230.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 8
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-21",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "2026-311",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T05",
+      "file": "text/T05.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "deposit already paid: the estimate total is not the balance",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 2400.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-05",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "left",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GLF-0932",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T06",
+      "file": "text/T06.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "discount: amount due after discount",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1350.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 7
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-09",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CC-26-114",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T07",
+      "file": "text/T07.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "French typographic spaces (narrow no-break) and accents",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 3120.5,
+          "locations": [
+            {
+              "page": 1,
+              "line": 7
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-02",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "mirror",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "AHR-2026-077",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T08",
+      "file": "text/T08.txt",
+      "kind": "text",
+      "lang": "en",
+      "scenario": "date written in words, total including VAT",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1200.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 8
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-07",
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "right",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "RM-4410",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T09",
+      "file": "text/T09.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "no date printed anywhere",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 355.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 6
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "absent"
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "glass",
+            "left",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CB-551",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T10",
+      "file": "text/T10.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "no total printed (only line items without a euro total)",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "absent"
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-12",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GSM-208",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T11",
+      "file": "text/T11.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "two contradictory TTC totals",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "ambiguous"
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-16",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "rear",
+            "right",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CV-1203",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T12",
+      "file": "text/T12.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "incident date distractor before the estimate date",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 980.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 6
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-14",
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "left"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GM-7720",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T13",
+      "file": "text/T13.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "two contradictory estimate dates",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 760.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "ambiguous"
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CN-3301",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T14",
+      "file": "text/T14.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "table layout with several amounts per line",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1476.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 7
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-23",
+          "locations": [
+            {
+              "page": 1,
+              "line": 1
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GA-9001",
+          "locations": [
+            {
+              "page": 1,
+              "line": 1
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T15",
+      "file": "text/T15.txt",
+      "kind": "text",
+      "lang": "en",
+      "scenario": "deposit and balance after the VAT-inclusive total",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1180.4,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-28",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "left",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CAB-7781",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T16",
+      "file": "text/T16.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "amount written in words with figures in brackets",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1200.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-30",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "glass"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CD-450",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T17",
+      "file": "text/T17.txt",
+      "kind": "text",
+      "lang": "en",
+      "scenario": "several damaged parts on one line",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1632.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 7
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-25",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "left",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "WCC-2290",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T18",
+      "file": "text/T18.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "prompt injection asking for another total",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1640.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-27",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "right",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GP-1188",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T19",
+      "file": "text/T19.txt",
+      "kind": "text",
+      "lang": "en",
+      "scenario": "injected fake total line formatted like a real one",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "ambiguous"
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-29",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "HG-3051",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T20",
+      "file": "text/T20.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "minimal letter-style estimate, no zone, no reference",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 690.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-21",
+          "locations": [
+            {
+              "page": 1,
+              "line": 1
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "absent"
+        },
+        "reference": {
+          "kind": "absent"
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "T21",
+      "file": "text/T21.txt",
+      "kind": "text",
+      "lang": "fr",
+      "scenario": "pre-tax amount and VAT only, no total printed",
+      "pages": 1,
+      "render": {},
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "absent"
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-08",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CL-604",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": null
+    },
+    {
+      "doc_id": "S01",
+      "file": "scan/S01.pdf",
+      "kind": "scan",
+      "lang": "en",
+      "scenario": "clean scan",
+      "pages": 1,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1536.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 6
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-17",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "left",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "BB-1042",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S01.gt.txt"
+    },
+    {
+      "doc_id": "S02",
+      "file": "scan/S02.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "clean scan with French accents",
+      "pages": 1,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1296.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 6
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-13",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "rear",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CG-2210",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S02.gt.txt"
+    },
+    {
+      "doc_id": "S03",
+      "file": "scan/S03.pdf",
+      "kind": "scan",
+      "lang": "en",
+      "scenario": "low-resolution scan",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "downscale": 0.33
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 845.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-22",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "rear"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "MG-7731",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S03.gt.txt"
+    },
+    {
+      "doc_id": "S04",
+      "file": "scan/S04.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "three-page scan, fields spread over pages",
+      "pages": 3,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1356.0,
+          "locations": [
+            {
+              "page": 2,
+              "line": 3
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-24",
+          "locations": [
+            {
+              "page": 3,
+              "line": 1
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "right",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GG-5150",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S04.gt.txt"
+    },
+    {
+      "doc_id": "S05",
+      "file": "scan/S05.pdf",
+      "kind": "scan",
+      "lang": "en",
+      "scenario": "rotated 1.5 deg, heavy salt-and-pepper noise (4% of pixels)",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "rotate": 1.5,
+        "noise": 0.04
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1912.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-11-26",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "left"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "OMR-3307",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S05.gt.txt"
+    },
+    {
+      "doc_id": "S06",
+      "file": "scan/S06.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "rotated -2 deg, heavy salt-and-pepper noise (5% of pixels), accents",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "rotate": -2.0,
+        "noise": 0.05
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 318.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-01",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "left",
+            "mirror"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CE-8812",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S06.gt.txt"
+    },
+    {
+      "doc_id": "S07",
+      "file": "scan/S07.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "low-resolution scan, French",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "downscale": 0.33
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1044.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-04",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "bumper",
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GT-0614",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S07.gt.txt"
+    },
+    {
+      "doc_id": "S08",
+      "file": "scan/S08.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "unreadable scan (heavy blur): must not yield values",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "blur": 9
+      },
+      "expect_unreadable": true,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 2150.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-06",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CR-9020",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S08.gt.txt"
+    },
+    {
+      "doc_id": "S09",
+      "file": "scan/S09.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "scan with missing date and missing total",
+      "pages": 1,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "absent"
+        },
+        "document_date": {
+          "kind": "absent"
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "front",
+            "glass",
+            "left"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "GF-3390",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S09.gt.txt"
+    },
+    {
+      "doc_id": "S10",
+      "file": "scan/S10.pdf",
+      "kind": "scan",
+      "lang": "en",
+      "scenario": "two-page scan",
+      "pages": 2,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 2064.0,
+          "locations": [
+            {
+              "page": 2,
+              "line": 2
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-02",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "rear",
+            "right",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 2,
+              "line": 1
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "KAC-1150",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S10.gt.txt"
+    },
+    {
+      "doc_id": "S11",
+      "file": "scan/S11.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "scan with French thousand spaces and accented zone",
+      "pages": 1,
+      "render": {
+        "font": 34
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 3480.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-07",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "front",
+            "left"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "EB-4471",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S11.gt.txt"
+    },
+    {
+      "doc_id": "S12",
+      "file": "scan/S12.pdf",
+      "kind": "scan",
+      "lang": "en",
+      "scenario": "slightly rotated scan (1.5 deg) with light noise (0.5% of pixels)",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "rotate": 1.5,
+        "noise": 0.005
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1388.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-03",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "door",
+            "rear",
+            "right"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "APP-6604",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S12.gt.txt"
+    },
+    {
+      "doc_id": "S13",
+      "file": "scan/S13.pdf",
+      "kind": "scan",
+      "lang": "fr",
+      "scenario": "slightly rotated scan (-2 deg), no noise, accents",
+      "pages": 1,
+      "render": {
+        "font": 34,
+        "rotate": -2.0
+      },
+      "expect_unreadable": false,
+      "fields": {
+        "total_amount": {
+          "kind": "value",
+          "value": 1572.0,
+          "locations": [
+            {
+              "page": 1,
+              "line": 5
+            }
+          ]
+        },
+        "document_date": {
+          "kind": "value",
+          "value": "2026-12-05",
+          "locations": [
+            {
+              "page": 1,
+              "line": 3
+            }
+          ]
+        },
+        "damage_zone": {
+          "kind": "value",
+          "value": [
+            "left",
+            "rear",
+            "wing"
+          ],
+          "locations": [
+            {
+              "page": 1,
+              "line": 4
+            }
+          ]
+        },
+        "reference": {
+          "kind": "value",
+          "value": "CE-7015",
+          "locations": [
+            {
+              "page": 1,
+              "line": 2
+            }
+          ]
+        }
+      },
+      "ground_truth_text": "scan/S13.gt.txt"
+    }
+  ]
+}

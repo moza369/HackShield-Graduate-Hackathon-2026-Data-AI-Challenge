@@ -1,0 +1,46 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "unknown",
+  "fraud_risk_basis": "score 0.00: no strong indicator, but checks could not run (declared_vs_estimate_amount: no estimate concerns the declared damage; document_date_vs_incident: no dated document concerns the declared damage)",
+  "fraud_signals": [
+    "Aucun indicateur suspect parmi les controles executes. Controles non executes : declared_vs_estimate_amount: no estimate concerns the declared damage; document_date_vs_incident: no dated document concerns the declared damage.",
+    "Incoherence documentaire 'estimate_unrelated_to_declared_event' (non comptee comme indicateur de fraude) : Le devis repair-estimate.txt porte sur 'aile avant gauche et portiere avant gauche', date du 2026-11-18, sans rapport avec le sinistre declare ('mechanical_failure') : il ne documente pas le dommage declare et n'est pas compare au reste du dossier."
+  ],
+  "eligible_amount_eur": 0.0,
+  "currency": "EUR",
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "C-02"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Le sinistre declare ('mechanical_failure') est exclu par la clause C-02. Aucune indemnite n'est due. Par ailleurs : 1 incoherence(s) documentaire(s) (estimate_unrelated_to_declared_event) ; risque de fraude unknown (score 0.00). Ces elements sont conserves pour audit ; aucune revue fraude n'est ouverte puisqu'aucune indemnite ne peut etre versee.",
+  "error_state": null,
+  "review_reasons": [],
+  "conclusions": [
+    {
+      "kind": "peril_excluded",
+      "citations": [
+        "ev-form-incident-type",
+        "C-02"
+      ],
+      "expected": {}
+    }
+  ],
+  "rule_path": [
+    "R0 entree : dossier valide, audite et aveugle",
+    "R1 pieces ou champs inexploitables : non",
+    "R2 exclusion : oui, 'mechanical_failure' exclu (C-02)"
+  ],
+  "visual_check": "no_images",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "error_state": null
+  },
+  "rejected": null
+}

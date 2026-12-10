@@ -1,0 +1,91 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_risk_basis": "score 0.00: no strong indicator; all checks ran",
+  "fraud_signals": [
+    "Aucun indicateur suspect parmi les controles executes."
+  ],
+  "eligible_amount_eur": 1550.0,
+  "currency": "EUR",
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-pdf-repair-estimate-amount",
+    "ev-pdf-repair-estimate-zone",
+    "ev-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "explanation": "Sinistre 'collision' du 2026-11-17 couvert (C-01). Montant eligible : devis de 1850 EUR moins la franchise de 300 EUR (C-05) = 1550 EUR. Le dommage est etabli par le devis ('aile avant gauche et portiere avant gauche') ; les photos jointes n'ont pas ete analysees et ne servent pas de preuve.",
+  "error_state": null,
+  "review_reasons": [],
+  "conclusions": [
+    {
+      "kind": "peril_covered",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-policy-coverage",
+        "C-01"
+      ],
+      "expected": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "kind": "coverage_period",
+      "citations": [
+        "ev-form-incident-date",
+        "ev-policy-period",
+        "C-01"
+      ],
+      "expected": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "kind": "damage_documented",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "expected": {}
+    },
+    {
+      "kind": "eligible_amount",
+      "citations": [
+        "ev-pdf-repair-estimate-amount",
+        "ev-policy-deductible",
+        "C-05"
+      ],
+      "expected": {
+        "amount_eur": 1850.0,
+        "deductible_eur": 300.0
+      }
+    }
+  ],
+  "rule_path": [
+    "R0 entree : dossier valide, audite et aveugle",
+    "R1 pieces ou champs inexploitables : non",
+    "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+    "R3 periode : 2026-11-17 dans [2026-01-01, 2026-12-31]",
+    "R4 devis de reparation : present",
+    "R5 contradictions materielles : non (score 0.00)",
+    "R6 ambiguite : non",
+    "R7 dommage documente par le devis : 'aile avant gauche et portiere avant gauche' ; 1 photo(s) non analysee(s), non utilisee(s) comme preuve",
+    "R8 couvert : 1850 - franchise 300 = 1550 EUR"
+  ],
+  "visual_check": "not_analysed",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "error_state": null
+  },
+  "rejected": null
+}

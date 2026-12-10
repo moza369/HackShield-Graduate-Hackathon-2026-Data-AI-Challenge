@@ -1,5 +1,7 @@
 # VeriClaim Hackathon
 
+> **Team MIATECH submission**: setup, commands, results and limitations are in [MIATECH.md](MIATECH.md). Quick check: `pip install -r requirements.txt && python -m pytest && python -m vericlaim process data/synthetic-dataset --claim-id CLM-SYN-001`. Demo interface: `pip install -r requirements-ui.txt && streamlit run app/streamlit_app.py` (script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)). Optional local AI aids (Ollama `qwen3.5:4b`, Tesseract OCR) are off by default; their evaluation is in [docs/AI_EVALUATION.md](docs/AI_EVALUATION.md).
+
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.

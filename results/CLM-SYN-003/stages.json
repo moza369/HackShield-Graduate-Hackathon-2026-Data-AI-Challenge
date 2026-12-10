@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "stages": [
+    {
+      "step": "form_agent",
+      "status": "ok",
+      "evidences": 7,
+      "error": null
+    },
+    {
+      "step": "attachments",
+      "status": "ok",
+      "evidences": 2,
+      "error": null
+    },
+    {
+      "step": "estimate_agent",
+      "status": "ok",
+      "evidences": 4,
+      "error": null
+    },
+    {
+      "step": "image_agent",
+      "status": "ok",
+      "evidences": 1,
+      "error": null
+    },
+    {
+      "step": "policy_agent",
+      "status": "ok",
+      "evidences": 3,
+      "error": null
+    },
+    {
+      "step": "contract_agent",
+      "status": "ok",
+      "evidences": 5,
+      "error": null
+    },
+    {
+      "step": "assessment",
+      "status": "ok",
+      "evidences": 0,
+      "error": null
+    },
+    {
+      "step": "blind_view",
+      "status": "ok",
+      "evidences": 0,
+      "error": null
+    },
+    {
+      "step": "arbiter",
+      "status": "ok",
+      "evidences": 0,
+      "error": null
+    }
+  ]
+}

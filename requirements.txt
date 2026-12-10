@@ -1,0 +1,8 @@
+# Core evidence layer + extraction
+pydantic>=2.6,<3
+jsonschema>=4.20,<5
+pypdf>=4.0          # PDF estimates (text layer)
+Pillow>=10.0        # raster photo validation
+defusedxml>=0.7     # safe SVG parsing
+# Tests
+pytest>=8.0

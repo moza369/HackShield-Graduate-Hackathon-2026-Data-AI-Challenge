@@ -1,0 +1,244 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-20.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-20"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/incident/description",
+      "claim": "Description declaree : Front impact at low speed.",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Front impact at low speed."
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/estimated_amount_eur",
+      "claim": "Le montant estime declare par l'assure est de 4200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 4200.0,
+        "amount_role": "declared"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/policy_id",
+      "claim": "La police declaree est POL-SYN-AUTO-002.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-002"
+      }
+    },
+    {
+      "evidence_id": "ev-form-reported-by",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/reported_by",
+      "claim": "Declaration faite par : policyholder.",
+      "confidence": 1.0,
+      "attributes": {
+        "reported_by": "policyholder"
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#/1/attachments",
+      "claim": "1 piece(s) jointe(s) declaree(s) (image).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_count": 1,
+        "declared_kinds": [
+          "image"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg",
+      "claim": "La piece jointe damage-front-bumper.svg est presente et lisible (SVG, well-formed).",
+      "confidence": 1.0,
+      "attributes": {
+        "attachment_status": "ok",
+        "kind": "image",
+        "detail": "SVG, well-formed",
+        "sha256": "46500cb0fb12a3df9950b6c5018d4d2355692c7629b08d5dd7a2bf75b4ce3ed6",
+        "size_bytes": 1112
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg",
+      "claim": "La photo damage-front-bumper.svg (SVG, 1200x700) est exploitable mais son contenu n'a pas ete analyse : elle ne confirme ni n'infirme le dommage declare.",
+      "confidence": 1.0,
+      "attributes": {
+        "document": "damage-front-bumper.svg",
+        "image_format": "SVG",
+        "width": 1200.0,
+        "height": 700.0,
+        "quality_status": "not_measured_vector",
+        "visual_status": "not_analysed",
+        "damage_assessment": "not_performed",
+        "visual_analysis": "none: no validated damage model in this version"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#/1/coverage",
+      "claim": "La police POL-SYN-AUTO-002 (auto-premium) couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "policy_id": "POL-SYN-AUTO-002",
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#/1/effective_from",
+      "claim": "La police POL-SYN-AUTO-002 est valable du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "policy_id": "POL-SYN-AUTO-002"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#/1/deductible_eur",
+      "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500.0,
+        "policy_id": "POL-SYN-AUTO-002"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L5",
+      "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "heading_line": 3,
+        "line_start": 5,
+        "line_end": 5
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L9",
+      "claim": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "heading_line": 7,
+        "line_start": 9,
+        "line_end": 9
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L13",
+      "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "heading_line": 11,
+        "line_start": 13,
+        "line_end": 13
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L17",
+      "claim": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "title": "Fraud review",
+        "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "heading_line": 15,
+        "line_start": 17,
+        "line_end": 17
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#L21",
+      "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "heading_line": 19,
+        "line_start": 21,
+        "line_end": 21
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [
+      "Aucun indicateur suspect parmi les controles executes. Controles non executes : declared_vs_estimate_amount: declared amount or estimate total missing; document_date_vs_incident: no dated document concerns the declared damage."
+    ],
+    "details": [],
+    "assessed": true,
+    "checks_run": [],
+    "checks_skipped": [
+      "declared_vs_estimate_amount: declared amount or estimate total missing",
+      "document_date_vs_incident: no dated document concerns the declared damage"
+    ]
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": [],
+    "assessed": true
+  }
+}

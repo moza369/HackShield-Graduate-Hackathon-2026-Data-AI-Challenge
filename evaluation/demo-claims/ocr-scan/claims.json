@@ -1,0 +1,17 @@
+[
+  {
+    "claim_id": "EVAL-DEMO-OCR-S02",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-10",
+      "type": "collision",
+      "description": "Side impact on the rear door while parked."
+    },
+    "estimated_amount_eur": 1296,
+    "attachments": [
+      "damage-left-side.svg",
+      "estimate-S02.pdf"
+    ],
+    "reported_by": "policyholder"
+  }
+]

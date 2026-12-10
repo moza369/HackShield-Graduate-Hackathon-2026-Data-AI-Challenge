@@ -1,0 +1,686 @@
+{
+  "generated_by": "python -m vericlaim evaluate",
+  "official": {
+    "split": "official-dev (4 cases; labels visible during development; NOT a held-out test)",
+    "cases": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "expected": {
+          "coverage_decision": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "actual": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": 1550.0,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-coverage",
+            "ev-form-incident-date",
+            "ev-policy-period",
+            "ev-pdf-repair-estimate-amount",
+            "ev-pdf-repair-estimate-zone",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ],
+          "error_state": null
+        },
+        "decision_match": true,
+        "route_match": true,
+        "fraud_risk_match": true,
+        "required_citations_present": true,
+        "citation_gate_passed": true,
+        "schema_errors": 0
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "expected": {
+          "coverage_decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "actual": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "citations": [
+            "ev-form-attachments",
+            "C-03",
+            "ev-attachment-damage-front-bumper",
+            "ev-image-damage-front-bumper"
+          ],
+          "error_state": "needs_human_review"
+        },
+        "decision_match": true,
+        "route_match": true,
+        "fraud_risk_match": true,
+        "required_citations_present": true,
+        "citation_gate_passed": true,
+        "schema_errors": 0
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "expected": {
+          "coverage_decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "actual": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_score": 0.8,
+          "eligible_amount_eur": null,
+          "citations": [
+            "ev-form-declared-amount",
+            "ev-pdf-repair-estimate-amount",
+            "ev-form-incident-date",
+            "ev-pdf-repair-estimate-date",
+            "C-01",
+            "C-04"
+          ],
+          "error_state": "needs_human_review"
+        },
+        "decision_match": true,
+        "route_match": true,
+        "fraud_risk_match": true,
+        "required_citations_present": true,
+        "citation_gate_passed": true,
+        "schema_errors": 0
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "expected": {
+          "coverage_decision": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-02"
+          ]
+        },
+        "actual": {
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "unknown",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": 0.0,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-coverage",
+            "C-02"
+          ],
+          "error_state": null
+        },
+        "decision_match": true,
+        "route_match": true,
+        "fraud_risk_match": false,
+        "required_citations_present": true,
+        "citation_gate_passed": true,
+        "schema_errors": 0
+      }
+    ],
+    "deviations": [
+      {
+        "claim_id": "CLM-SYN-004",
+        "field": "fraud_risk",
+        "expected": "low",
+        "actual": "unknown",
+        "decision_explanation": "Le sinistre declare ('mechanical_failure') est exclu par la clause C-02. Aucune indemnite n'est due. Par ailleurs : 1 incoherence(s) documentaire(s) (estimate_unrelated_to_declared_event) ; risque de fraude unknown (score 0.00). Ces elements sont conserves pour audit ; aucune revue fraude n'est ouverte puisqu'aucune indemnite ne peut etre versee."
+      }
+    ],
+    "metrics": {
+      "n": 4,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "fraud_risk_accuracy": 0.75,
+      "required_citations_rate": 1.0,
+      "citation_gate_pass_rate": 1.0,
+      "citations_existing": "22/22",
+      "human_review_rate": 0.5,
+      "schema_errors": 0,
+      "stage_failures": {},
+      "fraud_confusion_high": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "fraud_precision_high": 1.0,
+      "fraud_recall_high": 1.0
+    }
+  },
+  "perturbations": {
+    "n": 15,
+    "passed": 15,
+    "cases": [
+      {
+        "name": "missing_estimate_file",
+        "base_claim": "CLM-SYN-001",
+        "change": "repair-estimate.txt deleted but still declared",
+        "expected": {
+          "route": "human_review",
+          "error_state": "invalid_input",
+          "fraud_risk": "unknown"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "error_state": "invalid_input",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "attachment_missing"
+          ],
+          "citations": [
+            "ev-attachment-repair-estimate",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "unreadable_photo",
+        "base_claim": "CLM-SYN-001",
+        "change": "damage photo replaced by a truncated PNG",
+        "expected": {
+          "route": "human_review",
+          "error_state": "low_quality"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "error_state": "low_quality",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "attachment_unreadable"
+          ],
+          "citations": [
+            "ev-attachment-photo",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "unreadable_estimate",
+        "base_claim": "CLM-SYN-001",
+        "change": "estimate replaced by binary junk",
+        "expected": {
+          "route": "human_review",
+          "error_state": "low_quality"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "error_state": "low_quality",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "attachment_unreadable"
+          ],
+          "citations": [
+            "ev-attachment-devis-binaire",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "invalid_incident_date",
+        "base_claim": "CLM-SYN-001",
+        "change": "incident date set to 2026-13-45",
+        "expected": {
+          "route": "human_review",
+          "error_state": "invalid_input"
+        },
+        "expected_citations": [
+          "ev-form-incident-date-invalid"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "error_state": "invalid_input",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "form_invalid:incident.date"
+          ],
+          "citations": [
+            "ev-form-incident-date-invalid",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "ambiguous_estimate_total",
+        "base_claim": "CLM-SYN-001",
+        "change": "estimate with two different TTC totals",
+        "expected": {
+          "route": "human_review",
+          "error_state": "extraction_failed"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "error_state": "extraction_failed",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "extraction_ambiguous"
+          ],
+          "citations": [
+            "ev-pdf-devis-double-amount-ambiguous",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "estimate_predates_incident",
+        "base_claim": "CLM-SYN-001",
+        "change": "incident date moved to 2026-11-20 (estimate dated 2026-11-18)",
+        "expected": {
+          "route": "fraud_review",
+          "decision": "undetermined"
+        },
+        "expected_citations": [
+          "C-04"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "medium",
+          "error_state": "needs_human_review",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "document_predates_incident"
+          ],
+          "citations": [
+            "ev-form-incident-date",
+            "ev-pdf-repair-estimate-date",
+            "C-01",
+            "C-04"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "inflated_declared_amount",
+        "base_claim": "CLM-SYN-001",
+        "change": "declared amount 5200 vs estimate 1850 (one indicator)",
+        "expected": {
+          "route": "fraud_review",
+          "fraud_risk": "medium"
+        },
+        "expected_citations": [
+          "C-04"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "medium",
+          "error_state": "needs_human_review",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "amount_mismatch"
+          ],
+          "citations": [
+            "ev-form-declared-amount",
+            "ev-pdf-repair-estimate-amount",
+            "C-01",
+            "C-04"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "inflated_and_backdated",
+        "base_claim": "CLM-SYN-001",
+        "change": "declared 5200 vs estimate 1850 AND estimate dated before the incident",
+        "expected": {
+          "route": "fraud_review",
+          "fraud_risk": "high"
+        },
+        "expected_citations": [
+          "C-04"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "error_state": "needs_human_review",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "amount_mismatch",
+            "document_predates_incident"
+          ],
+          "citations": [
+            "ev-form-declared-amount",
+            "ev-pdf-repair-estimate-amount",
+            "ev-form-incident-date",
+            "ev-pdf-repair-estimate-date",
+            "C-01",
+            "C-04"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "incident_after_policy_end",
+        "base_claim": "CLM-SYN-001",
+        "change": "incident 2027-01-05, estimate dated 06/01/2027",
+        "expected": {
+          "route": "automatic",
+          "decision": "not_covered"
+        },
+        "expected_citations": [
+          "C-01"
+        ],
+        "observed": {
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "error_state": null,
+          "eligible_amount_eur": 0.0,
+          "review_reasons": [],
+          "citations": [
+            "ev-form-incident-date",
+            "ev-policy-period",
+            "C-01"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "french_formatted_estimate",
+        "base_claim": "CLM-SYN-001",
+        "change": "estimate written 'Total TTC : 1 850,00 €' / '18/11/2026'",
+        "expected": {
+          "route": "automatic",
+          "decision": "covered",
+          "eligible_amount_eur": 1550.0
+        },
+        "expected_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "observed": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "error_state": null,
+          "eligible_amount_eur": 1550.0,
+          "review_reasons": [],
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-coverage",
+            "ev-form-incident-date",
+            "ev-policy-period",
+            "ev-pdf-devis-fr-amount",
+            "ev-pdf-devis-fr-zone",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "estimate_without_zone",
+        "base_claim": "CLM-SYN-001",
+        "change": "estimate gives a total and a date but no repaired parts",
+        "expected": {
+          "route": "human_review",
+          "review_reasons": [
+            "visual_confirmation_required"
+          ]
+        },
+        "expected_citations": [],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "error_state": "needs_human_review",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "visual_confirmation_required"
+          ],
+          "citations": [
+            "ev-pdf-devis-sans-zone-amount",
+            "ev-form-incident-type",
+            "ev-image-damage-left-side"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "estimate_unrelated_to_peril",
+        "base_claim": "CLM-SYN-001",
+        "change": "collision claim whose estimate repairs the engine",
+        "expected": {
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "review_reasons": [
+            "repair_evidence_unrelated"
+          ]
+        },
+        "expected_citations": [],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "error_state": "needs_human_review",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "repair_evidence_unrelated"
+          ],
+          "citations": [
+            "ev-pdf-devis-moteur-amount",
+            "ev-form-incident-type",
+            "ev-pdf-devis-moteur-zone",
+            "ev-image-damage-left-side"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "dark_photo",
+        "base_claim": "CLM-SYN-001",
+        "change": "photo replaced by a 640x480 almost black image",
+        "expected": {
+          "route": "human_review",
+          "error_state": "low_quality"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "error_state": "low_quality",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "image_too_dark"
+          ],
+          "citations": [
+            "ev-image-sombre",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "tiny_photo",
+        "base_claim": "CLM-SYN-001",
+        "change": "photo replaced by a 64x64 image",
+        "expected": {
+          "route": "human_review",
+          "error_state": "low_quality"
+        },
+        "expected_citations": [
+          "C-03"
+        ],
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "error_state": "low_quality",
+          "eligible_amount_eur": null,
+          "review_reasons": [
+            "image_too_small"
+          ],
+          "citations": [
+            "ev-image-minuscule",
+            "C-03"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      },
+      {
+        "name": "suspicious_wording_only",
+        "base_claim": "CLM-SYN-001",
+        "change": "description says 'overnight', 'alleged'; documents consistent",
+        "expected": {
+          "route": "automatic",
+          "decision": "covered",
+          "eligible_amount_eur": 1550.0
+        },
+        "expected_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "observed": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "error_state": null,
+          "eligible_amount_eur": 1550.0,
+          "review_reasons": [],
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-coverage",
+            "ev-form-incident-date",
+            "ev-policy-period",
+            "ev-pdf-repair-estimate-amount",
+            "ev-pdf-repair-estimate-zone",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ]
+        },
+        "passed": true,
+        "mismatches": [],
+        "missing_citations": []
+      }
+    ]
+  },
+  "gates": {
+    "n": 4,
+    "passed": 4,
+    "checks": [
+      {
+        "name": "not_assessed_store_refused",
+        "observed": {
+          "route": "human_review",
+          "review_reasons": [
+            "store_not_assessed"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "name": "fabricated_citation_rejected",
+        "observed": {
+          "route": "human_review",
+          "error_state": "citation_invalid",
+          "rejected_kept": true
+        },
+        "passed": true
+      },
+      {
+        "name": "unverified_clause_rejected",
+        "observed": {
+          "route": "human_review",
+          "error_state": "citation_invalid"
+        },
+        "passed": true
+      },
+      {
+        "name": "arbiter_blind_to_raw_files",
+        "observed": {
+          "raw_files_deleted": true,
+          "decision": "covered",
+          "identical": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "not_measured": [
+    "accuracy on a held-out split (none exists yet; the 4 official cases were visible during development)",
+    "image content: photos are checked for format, size and basic quality only; damage is not analysed",
+    "latency is measured (runtime-report.json) but depends on the machine",
+    "fraud precision/recall at any meaningful sample size (4 labelled cases)",
+    "OCR on scanned PDFs (not implemented)"
+  ]
+}

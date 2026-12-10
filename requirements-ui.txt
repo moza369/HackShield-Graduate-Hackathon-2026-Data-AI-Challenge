@@ -1,0 +1,3 @@
+# Optional demo interface (the core pipeline and CLI do not need it)
+-r requirements.txt
+streamlit>=1.40

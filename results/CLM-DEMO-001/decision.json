@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_risk_basis": "score 0.00: no strong indicator; all checks ran",
+  "fraud_signals": [
+    "Aucun indicateur suspect parmi les controles executes."
+  ],
+  "eligible_amount_eur": null,
+  "currency": "EUR",
+  "citations": [
+    "ev-form-incident-type-missing",
+    "ev-policy-not-found",
+    "C-03"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": true,
+  "explanation": "Dossier incomplet ou partiellement illisible : Le formulaire ne renseigne pas le type de sinistre. La police POL-SYN-001 est introuvable dans le referentiel policies.json. Une piece manquante ne prouve pas une fraude (C-03).",
+  "error_state": "invalid_input",
+  "review_reasons": [
+    "form_missing:incident.type",
+    "policy_not_found"
+  ],
+  "conclusions": [
+    {
+      "kind": "missing_evidence",
+      "citations": [
+        "ev-form-incident-type-missing",
+        "ev-policy-not-found",
+        "C-03"
+      ],
+      "expected": {}
+    }
+  ],
+  "rule_path": [
+    "R0 entree : dossier valide, audite et aveugle",
+    "R1 pieces ou champs inexploitables : oui (ev-form-incident-type-missing, ev-policy-not-found)"
+  ],
+  "visual_check": "not_analysed",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "error_state": null
+  },
+  "rejected": null
+}

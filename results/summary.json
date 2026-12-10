@@ -1,0 +1,165 @@
+{
+  "generated_by": "python -m vericlaim results",
+  "claims": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "extraction": "clean",
+      "extraction_error_states": [],
+      "decision": "covered",
+      "route": "automatic",
+      "needs_human_review": false,
+      "error_state": null,
+      "fraud_score": 0.0,
+      "fraud_risk": "low",
+      "eligible_amount_eur": 1550.0,
+      "review_reasons": [],
+      "evidence_cited": [
+        "ev-form-incident-type",
+        "ev-policy-coverage",
+        "ev-form-incident-date",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-zone",
+        "ev-policy-deductible"
+      ],
+      "clauses_cited": [
+        "C-01",
+        "C-05"
+      ],
+      "citations_valid": true,
+      "rule_path": [
+        "R0 entree : dossier valide, audite et aveugle",
+        "R1 pieces ou champs inexploitables : non",
+        "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+        "R3 periode : 2026-11-17 dans [2026-01-01, 2026-12-31]",
+        "R4 devis de reparation : present",
+        "R5 contradictions materielles : non (score 0.00)",
+        "R6 ambiguite : non",
+        "R7 dommage documente par le devis : 'aile avant gauche et portiere avant gauche' ; 1 photo(s) non analysee(s), non utilisee(s) comme preuve",
+        "R8 couvert : 1850 - franchise 300 = 1550 EUR"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "extraction": "clean",
+      "extraction_error_states": [],
+      "decision": "undetermined",
+      "route": "human_review",
+      "needs_human_review": true,
+      "error_state": "needs_human_review",
+      "fraud_score": 0.0,
+      "fraud_risk": "unknown",
+      "eligible_amount_eur": null,
+      "review_reasons": [
+        "no_repair_estimate"
+      ],
+      "evidence_cited": [
+        "ev-form-attachments",
+        "ev-attachment-damage-front-bumper",
+        "ev-image-damage-front-bumper"
+      ],
+      "clauses_cited": [
+        "C-03"
+      ],
+      "citations_valid": true,
+      "rule_path": [
+        "R0 entree : dossier valide, audite et aveugle",
+        "R1 pieces ou champs inexploitables : non",
+        "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+        "R3 periode : 2026-11-20 dans [2026-01-01, 2026-12-31]",
+        "R4 devis de reparation : absent du dossier"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "extraction": "clean",
+      "extraction_error_states": [],
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "needs_human_review": true,
+      "error_state": "needs_human_review",
+      "fraud_score": 0.8,
+      "fraud_risk": "high",
+      "eligible_amount_eur": null,
+      "review_reasons": [
+        "amount_mismatch",
+        "document_predates_incident"
+      ],
+      "evidence_cited": [
+        "ev-form-declared-amount",
+        "ev-pdf-repair-estimate-amount",
+        "ev-form-incident-date",
+        "ev-pdf-repair-estimate-date"
+      ],
+      "clauses_cited": [
+        "C-01",
+        "C-04"
+      ],
+      "citations_valid": true,
+      "rule_path": [
+        "R0 entree : dossier valide, audite et aveugle",
+        "R1 pieces ou champs inexploitables : non",
+        "R2 peril 'collision' couvert par la garantie 'collision_damage' (C-01)",
+        "R3 periode : 2026-11-25 dans [2026-06-01, 2026-12-31]",
+        "R4 devis de reparation : present",
+        "R5 contradictions materielles : oui (amount_mismatch, document_predates_incident), score 0.80"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "extraction": "clean",
+      "extraction_error_states": [],
+      "decision": "not_covered",
+      "route": "automatic",
+      "needs_human_review": false,
+      "error_state": null,
+      "fraud_score": 0.0,
+      "fraud_risk": "unknown",
+      "eligible_amount_eur": 0.0,
+      "review_reasons": [],
+      "evidence_cited": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "clauses_cited": [
+        "C-02"
+      ],
+      "citations_valid": true,
+      "rule_path": [
+        "R0 entree : dossier valide, audite et aveugle",
+        "R1 pieces ou champs inexploitables : non",
+        "R2 exclusion : oui, 'mechanical_failure' exclu (C-02)"
+      ]
+    },
+    {
+      "claim_id": "CLM-DEMO-001",
+      "extraction": "problems",
+      "extraction_error_states": [
+        "invalid_input"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "needs_human_review": true,
+      "error_state": "invalid_input",
+      "fraud_score": 0.0,
+      "fraud_risk": "low",
+      "eligible_amount_eur": null,
+      "review_reasons": [
+        "form_missing:incident.type",
+        "policy_not_found"
+      ],
+      "evidence_cited": [
+        "ev-form-incident-type-missing",
+        "ev-policy-not-found"
+      ],
+      "clauses_cited": [
+        "C-03"
+      ],
+      "citations_valid": true,
+      "rule_path": [
+        "R0 entree : dossier valide, audite et aveugle",
+        "R1 pieces ou champs inexploitables : oui (ev-form-incident-type-missing, ev-policy-not-found)"
+      ]
+    }
+  ]
+}
